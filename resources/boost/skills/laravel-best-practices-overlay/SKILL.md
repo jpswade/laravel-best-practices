@@ -80,7 +80,8 @@ instructions also work as plain Markdown when the host has no skill loader.
 
 ### 6. Operational Safety → `rules/operational-safety.md`
 
-- Never read credentials or potentially secret-bearing files (`.env*`, Composer `auth.json`, keys, logs, cached config); no indirect reads or read-then-redact workarounds
+- Never read credentials or potentially secret-bearing files (`.env*`, Composer `auth.json`, keys, logs, cached config); no indirect retrieval or agent-side read-then-redact workarounds
+- Explicitly authorised runtime-log reads may use a controlled parser that filters before output reaches the agent; load the scoped exception in `rules/operational-safety.md` before execution
 - Follow the sensitive-path policy even without ignore files; retain `.aiignore` compatibility and use variable names or explicitly sanitised examples
 - Distinguish loaded instructions, host context exclusions, and enforced permissions; read-only mode still permits secret reads
 - Check the active host/provider, terminal/MCP, and outside-workspace coverage; verify only with synthetic fixtures
