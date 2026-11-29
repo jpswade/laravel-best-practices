@@ -7,7 +7,7 @@ description: >-
   Complements Laravel Boost with API contract and safety decisions, control flow,
   Eloquent and money handling, architecture, domain naming, operational safety,
   Blade views, display formatting, toolbars, flash messages, localisation,
-  and enquiry submission and spam review.
+  feature availability and release flags, and enquiry submission and spam review.
   Follow existing project conventions and load only the topic rules relevant
   to the task. Excludes non-Laravel work and session workflow planning.
 license: MIT
@@ -82,7 +82,8 @@ instructions also work as plain Markdown when the host has no skill loader.
 
 ### 6. Operational Safety → `rules/operational-safety.md`
 
-- Never read credentials or potentially secret-bearing files (`.env*`, Composer `auth.json`, keys, logs, cached config); no indirect reads or read-then-redact workarounds
+- Never read credentials or potentially secret-bearing files (`.env*`, Composer `auth.json`, keys, logs, cached config); no indirect retrieval or agent-side read-then-redact workarounds
+- Explicitly authorised runtime-log reads may use a controlled parser that filters before output reaches the agent; load the scoped exception in `rules/operational-safety.md` before execution
 - Follow the sensitive-path policy even without ignore files; retain `.aiignore` compatibility and use variable names or explicitly sanitised examples
 - Distinguish loaded instructions, host context exclusions, and enforced permissions; read-only mode still permits secret reads
 - Check the active host/provider, terminal/MCP, and outside-workspace coverage; verify only with synthetic fixtures
@@ -138,7 +139,18 @@ Load for Laravel HTTP API design, implementation or review, including contract-o
 - Add idempotency, concurrency checks and operation resources only where needed
 - Read the conditional retry/background-work section only when those mechanisms apply
 
-### 13. Enquiry Handling → `rules/enquiry-handling.md`
+### 13. Feature Toggles → `rules/feature-toggles.md`
+
+Load when adding or reviewing Laravel feature flags, environment-based behaviour or release controls.
+
+- Check explicit capabilities and configuration rather than environment names
+- Separate deployment from release when independent rollout is needed; reuse existing flag mechanisms
+- Keep release flags, operational switches, account preferences and authorisation distinct
+- Gate server-side entry points as well as UI; test enabled, disabled and missing-flag behaviour
+- Distinguish missing flags from evaluator failures and define propagation and rollback behaviour
+- Give temporary release flags an owner and tracked removal condition
+
+### 14. Enquiry Handling → `rules/enquiry-handling.md`
 
 Load for public contact forms, sales enquiries, demonstration requests and referrals, including submission-contract review.
 

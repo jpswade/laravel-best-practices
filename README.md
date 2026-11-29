@@ -170,9 +170,13 @@ session credentials. It explicitly covers `.env*`, Composer `auth.json`
 (including `~/.composer/auth.json` and `~/.config/composer/auth.json`), other
 credential stores, logs, dumps, and Laravel's cached configuration. It also
 prohibits indirect retrieval through shell commands, environment/config dumps,
-Git history, MCP tools, symlinks, or other agents. Reading and then redacting
-does not satisfy this rule. Agents should use variable names and explicitly
-sanitised examples, and ask users to configure secrets locally without sharing
+Git history, MCP tools, symlinks, or other agents. Exposing raw data to the
+agent and then redacting does not satisfy this rule. A narrow
+[filtered log read exception](resources/boost/skills/laravel-best-practices-overlay/rules/operational-safety.md#explicitly-authorised-filtered-log-reads)
+allows explicitly authorised, scoped runtime-log parsing inside an approved
+environment, with only allowlisted, validated non-sensitive output reaching the
+agent. Host access controls still apply. Agents should use variable names and
+explicitly sanitised examples, and ask users to configure secrets locally without sharing
 their values.
 
 Publish the bundled [`.aiignore`](.aiignore) with the command above. It uses
@@ -281,6 +285,7 @@ resources/boost/
     │       ├── page-toolbar.md
     │       ├── flash-messages.md
     │       ├── apis.md
+    │       ├── feature-toggles.md
     │       ├── enquiry-handling.md
     │       └── localization.md
     ├── tdd-bug-fixing/
@@ -294,7 +299,7 @@ phpstan.neon.dist                                   # Larastan + phpstan-strict-
 .aiignore                                          # credential and sensitive runtime-file exclusions
 ```
 
-The overlay's topic files — **APIs**, **Control Flow**, **Eloquent Opinions**, **Architecture Additions**, **Naming**, **General Design**, **Operational Safety**, **Blade Views**, **Display Values**, **Page Toolbar**, **Flash Messages**, **Localisation**, **Enquiry Handling** — each end with the Boost rules they compose alongside. `SKILL.md` is a thin Quick-Reference index that points at them; agents read it first (via its `description`) to decide whether to activate the skill.
+The overlay's topic files — **APIs**, **Control Flow**, **Eloquent Opinions**, **Architecture Additions**, **Naming**, **General Design**, **Operational Safety**, **Blade Views**, **Display Values**, **Page Toolbar**, **Flash Messages**, **Localisation**, **Feature Toggles**, **Enquiry Handling** — each end with the Boost rules they compose alongside. `SKILL.md` is a thin Quick-Reference index that points at them; agents read it first (via its `description`) to decide whether to activate the skill.
 
 The [API rules](resources/boost/skills/laravel-best-practices-overlay/rules/apis.md)
 provide ordered principles, actionable defaults and public citations for API

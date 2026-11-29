@@ -11,7 +11,8 @@ including debugging configuration, dependency installation, and test failures.
 An instruction to diagnose an authentication problem is not permission to
 inspect the credential.
 
-Treat potentially credential-bearing sources as off limits before reading:
+Treat potentially credential-bearing sources as off limits before reading,
+except for the explicitly authorised controlled log processing below:
 
 - `.env`, `.env.*`, `*.env`, encrypted environment files, and their backups.
   Do not assume `.env.example`, `.env.testing`, or a tracked file is safe.
@@ -38,9 +39,10 @@ these protections.
 Do not retrieve secrets indirectly through `env`, `printenv`, `phpinfo()`,
 `$_ENV`/`$_SERVER` dumps, resolved config dumps, `php artisan config:show`,
 Tinker, a debugger, shell expansion, encoded output, screenshots, MCP tools,
-symlinks, or delegation. Reading first and masking, hashing, or redacting later
-does not comply. Do not weaken ignore rules or permission controls to get a
-task unstuck.
+symlinks, or delegation. Exposing raw data to the agent first and masking,
+hashing, or redacting later does not comply. Controlled log processing below
+filters data before any output reaches the agent. Do not weaken ignore rules
+or permission controls to get a task unstuck.
 
 Use these alternatives:
 
@@ -56,6 +58,46 @@ Use these alternatives:
 - If credentials appear unexpectedly, stop processing that output, do not
   repeat or persist the values, and tell the user which source exposed them
   without quoting the secret. Let the user handle revocation or rotation.
+
+## Explicitly authorised, filtered log reads
+
+An agent may prepare and run a local or server-side parser against runtime
+logs when the user explicitly authorises that log read for the task and all
+of these conditions hold:
+
+- Scope the read to named log sources, a bounded time or record range, and a
+  stated diagnostic purpose. A general request to debug is not authorisation.
+  Existing authorisation covering that scope is sufficient; ask only for
+  missing scope or an expansion.
+- Process originals inside an owner-approved environment. Only filtered output
+  may reach the agent, chat, tool results, or shared artifacts; never download
+  or print raw logs into agent context. The authorised parser may read raw
+  records internally to produce that output.
+- Review the parser before execution and validate it with synthetic fixtures.
+  Allowlist necessary output fields and validate their values; a safe-looking
+  field name alone is insufficient. Prefer counts and fixed diagnostic labels.
+  Exclude credentials, personal identifiers, request/response bodies, headers,
+  query strings, free-form messages and stack-trace arguments unless converted
+  to an explicitly approved non-sensitive representation. Regex masking alone
+  is insufficient for arbitrary log text.
+- Apply filtering to every output channel, including stderr, parse errors and
+  debug output. On unexpected formats or filtering failures, fail closed with
+  a fixed non-sensitive error; never fall back to emitting the original record.
+  Keep intermediate data restricted and subject to owner-approved retention.
+- Honour existing host permissions, sandbox restrictions and ignore rules.
+  This policy exception does not override access controls. If execution is
+  denied, have the owner run the parser and supply only the approved output.
+
+For example, explicit permission to count known error codes in a named server
+log for the last hour permits a server-side parser that returns only validated
+codes and aggregate counts. It does not permit `tail`, `grep`, or a parser that
+returns matching raw lines for the agent to redact afterwards.
+
+This exception covers runtime logs only, not `.env` files, cached configuration,
+session/cache files, database exports, backups, credential stores, or general
+secret discovery. Apply the [PII minimisation and review rules](pii-handling.md)
+to the output contract before releasing data. If safe filtering cannot be
+established, use owner-prepared sanitised examples instead.
 
 ## Separate policy from host enforcement
 
