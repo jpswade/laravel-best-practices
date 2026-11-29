@@ -170,9 +170,13 @@ session credentials. It explicitly covers `.env*`, Composer `auth.json`
 (including `~/.composer/auth.json` and `~/.config/composer/auth.json`), other
 credential stores, logs, dumps, and Laravel's cached configuration. It also
 prohibits indirect retrieval through shell commands, environment/config dumps,
-Git history, MCP tools, symlinks, or other agents. Reading and then redacting
-does not satisfy this rule. Agents should use variable names and explicitly
-sanitised examples, and ask users to configure secrets locally without sharing
+Git history, MCP tools, symlinks, or other agents. Exposing raw data to the
+agent and then redacting does not satisfy this rule. A narrow
+[filtered log read exception](resources/boost/skills/laravel-best-practices-overlay/rules/operational-safety.md#explicitly-authorised-filtered-log-reads)
+allows explicitly authorised, scoped runtime-log parsing inside an approved
+environment, with only allowlisted, validated non-sensitive output reaching the
+agent. Host access controls still apply. Agents should use variable names and
+explicitly sanitised examples, and ask users to configure secrets locally without sharing
 their values.
 
 Publish the bundled [`.aiignore`](.aiignore) with the command above. It uses

@@ -12,6 +12,11 @@ see whether they contain PII. Detection/redaction is not proof that data is
 safe, nor permission for an agent to inspect it. The credential boundary in
 [operational safety](operational-safety.md) still applies. A request to debug a
 customer issue does not authorise reading exports, logs or transcripts.
+Explicitly authorised runtime-log processing may be performed by an agent-run
+parser under the [filtered log read exception](operational-safety.md#explicitly-authorised-filtered-log-reads).
+The parser processes originals in the approved environment; the agent receives
+only approved, minimised output. This does not authorise raw log exposure or
+extend to exports and transcripts.
 
 ## Controlled preprocessing, when genuinely needed
 
