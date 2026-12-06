@@ -2,7 +2,8 @@
 name: laravel-best-practices-overlay
 description: >-
   Apply Laravel and PHP best-practice opinions when writing, reviewing, or
-  refactoring PHP or Blade code, or designing and reviewing Laravel HTTP APIs
+  refactoring PHP or Blade code, reviewing Laravel responsibility boundaries,
+  or designing and reviewing Laravel HTTP APIs
   and public enquiry handling.
   Complements Laravel Boost with API contract and safety decisions, control flow,
   Eloquent and money handling, architecture, domain naming, operational safety,
@@ -57,6 +58,10 @@ instructions also work as plain Markdown when the host has no skill loader.
 
 ### 3. Architecture Additions → `rules/architecture-additions.md`
 
+- Separate delivery, provider response translation, business decisions and side effects
+- Keep components within their responsibility boundary; shared mechanisms must not own consumer-specific policy
+- Give compound decisions a meaningful name and owner
+- Preserve behaviour while refactoring one vertical slice at a time
 - No "and" in method names — split the responsibilities
 - Method names should add information, not echo the class name
 - Default visibility to `private`; widen only with reason
@@ -73,6 +78,7 @@ instructions also work as plain Markdown when the host has no skill loader.
 
 ### 5. General Design → `rules/general-design.md`
 
+- Apply SOLID to real responsibilities and variation; avoid speculative interfaces and pass-through layers
 - YAGNI: climb the reuse ladder before writing; delete unused code
 - Reach for a free function only for cross-cutting, pure logic
 - Prefer double-quoted interpolation; use `sprintf` only for genuinely formatted output

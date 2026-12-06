@@ -308,6 +308,13 @@ Laravel/Boost guidance take precedence over new API defaults.
 
 `session-scoping` is a different kind of skill: instead of code-style rules, it covers how to run the AI-agent session itself — one bounded deliverable at a time, a task contract up front, host-aware effort recommendations, targeted verification before required project checks, recovering stalled work, and a short handoff note for work spanning multiple sessions.
 
+The [architecture rules](resources/boost/skills/laravel-best-practices-overlay/rules/architecture-additions.md)
+separate delivery, provider adapters and business decisions, including a worked
+example of moving order-cancellation eligibility from a controller to its model. The
+[design principles](resources/boost/skills/laravel-best-practices-overlay/rules/general-design.md#apply-solid-to-responsibilities-not-class-counts)
+apply SOLID without requiring speculative interfaces or extra layers. Refactor
+one behaviour at a time, preserving its contract instead of starting a rewrite.
+
 ## Why a skill rather than one big guideline?
 
 Boost composes content into the consumer at install time, but it routes the two source directories differently:
