@@ -28,7 +28,7 @@ applications.
 ## Keep components within their responsibility boundary
 
 A component should know only what it needs to fulfil its own responsibility.
-Shared mechanisms must not acquire knowledge of the specific businesses,
+Shared mechanisms must not embed business rules specific to the businesses,
 providers or workflows that use them. Keep decisions with the layer that owns
 their meaning, and pass the resulting inputs or capabilities across an explicit
 boundary.
@@ -47,9 +47,12 @@ For example:
   their responses as business outcomes.
 
 Infrastructure may accept addresses, paths, request data and technical options
-as inputs. It must not infer business policy from those values or branch on a
-consumer's identity. Select consumer-specific behaviour outside the shared
-component, using the project's existing composition mechanism.
+as inputs. It may use explicit identity, configuration or context to enforce
+technical controls such as tenant isolation, credential selection and configured
+rate limits. It must not infer consumer-specific business policy from those
+values or hardcode business exceptions for named consumers. Select business
+behaviour outside the shared component, using the project's existing composition
+mechanism.
 
 Moving misplaced logic into a private method, lookup table or strategy selected
 by the same component does not fix the boundary. Move the decision to its owner.
