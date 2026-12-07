@@ -25,6 +25,37 @@ The fix is simple: when you find unused code, delete it. Git keeps the history. 
 
 Static analysis helps automate this: tools like [`tomasvotruba/unused-public`](https://github.com/TomasVotruba/unused-public) (a PHPStan extension) flag `public` methods nothing calls.
 
+## Apply SOLID to responsibilities, not class counts
+
+Use SOLID to evaluate the cost of changing behaviour, not as a checklist of
+patterns to install:
+
+- **Single responsibility:** group code that changes for the same reason. A
+  use-case coordinator may call several operations without owning their rules.
+  A service that interprets provider responses, decides business transitions and
+  renders output has several reasons to change.
+- **Open/closed:** isolate demonstrated variation behind a stable boundary.
+  Repeated provider branches may justify strategies; an ordinary conditional
+  does not automatically need polymorphism or an extension framework.
+- **Liskov substitution:** interchangeable implementations must honour the same
+  behavioural contract, including failures and side effects. Do not disguise an
+  unsupported operation as success merely to satisfy a shared interface.
+- **Interface segregation:** expose the capabilities a consumer actually needs.
+  Avoid broad service interfaces that force unrelated methods onto adapters.
+- **Dependency inversion:** keep business decisions independent of transport
+  details. Inject collaborators and introduce a small contract where it protects
+  a real boundary; do not create an interface for every concrete class.
+
+Prefer composition over inheritance introduced only to share a few lines. Judge
+an extraction by whether it gives a rule a clear owner, reduces knowledge at its
+call sites, or makes behaviour independently testable. Three pass-through files
+for a straightforward operation add maintenance without achieving those goals.
+Conversely, minimising file count must not force unrelated responsibilities into
+one class. The target is the smallest cohesive design, not the fewest lines.
+
+For placement, compound decisions and incremental refactoring, see
+[Architecture Additions](architecture-additions.md#separate-delivery-integration-and-business-decisions).
+
 ## Helpers for cross-cutting, immutable logic
 
 When a small piece of logic is used in many places, is genuinely immutable (no I/O, no state, deterministic output for the same input), and does not belong on any one model or service, a free function is often the cleanest home. Laravel already does this — `now()`, `collect()`, `route()`, `tap()`, `value()`, `blank()`, `filled()` are all helpers.
