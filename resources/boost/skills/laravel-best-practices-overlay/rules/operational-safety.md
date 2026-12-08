@@ -59,6 +59,15 @@ Use these alternatives:
   repeat or persist the values, and tell the user which source exposed them
   without quoting the secret. Let the user handle revocation or rotation.
 
+## Explicitly authorised credential use by a client
+
+The owner may authorise a bounded operation that uses a credential without exposing it to the agent. Identify the credential source, the trusted client, the authentication recipient and intended destination, and the permitted operation before running it. For example, for one proxy connectivity check, identify the local proxy entry, the assigned proxy and the HTTPS test destination.
+
+- Use a dedicated scoped credential source. The client or a reviewed local adapter may load only the credentials needed for the operation. Do not inspect general-purpose credential stores, application environment files or cached configuration.
+- Keep secret values out of agent context, command arguments, debug traces, logs and tool output. Use the client's credential mechanism or a protected input such as stdin. Disable verbose output and emit only validated results or fixed error categories. Check the adapter with synthetic values first.
+- Send credentials only to the designated authentication recipient. Keep TLS verification enabled for HTTPS requests and disable redirects unless the authorised operation explicitly bounds them.
+- Respect all host controls. This exception does not override an approval denial or authorise an indirect retry of a rejected operation.
+
 ## Explicitly authorised, filtered log reads
 
 An agent may prepare and run a local or server-side parser against runtime
